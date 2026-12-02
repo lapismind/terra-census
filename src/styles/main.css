@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+/* 视觉：终末地式浅色工业界面（白底、黑字、亮黄强调、细线、切角、英文小标签）× 明日方舟的黑色档案包与黑块标识。
+   开包高潮（全屏登场）仍是暗场。
+   只复用 design-kit 的字体。卡面本身（档案纸张）不走这套，保持纸质感。 */
+@theme {
+  --color-ink: #18191c;
+  --color-muted: #5f6168;
+  --color-dim: #9a9ca3;
+  --color-panel: #ffffff;
+  --color-panel2: #f3f3f0;
+  --color-line: #d8d8d3;
+  --color-amber: #ffd426; /* 终末地黄，只做填充色；白底上的黄色文字用 amber-ink */
+  --color-amber-ink: #8f7100;
+  --color-paper: #e7e6e1; /* 终末地浅灰面板 */
+  --color-paper-ink: #16171a;
+  --color-teal: #4ad0c8;
+  --color-r-n: #8a857a;
+  --color-r-r: #2f7fd6;
+  --color-r-sr: #9150dc;
+  --color-r-ssr: #c49000;
+  --color-r-ur: #e0483a;
+  --font-hand: 'LXGW WenKai Screen', system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-ui: system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-mono: ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace;
+}
+
+:root {
+  --top-h: calc(74px + env(safe-area-inset-top));
+  --bot-h: calc(78px + env(safe-area-inset-bottom));
+  scroll-padding-block: var(--top-h) var(--bot-h);
+}
+body {
+  min-height: 100dvh;
+  padding: 0 env(safe-area-inset-right) var(--bot-h) env(safe-area-inset-left);
+  margin: 0;
+  background: #ecece8;
+  color: var(--color-ink);
+  font-family: var(--font-ui);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+}
+body::before {
+  /* 细网格底纹 */
+  content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  background-image:
+    linear-gradient(rgba(0,0,0,0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,0,0,0.035) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+#app { position: relative; z-index: 1; }
+
+/* ———— 界面语言（终末地 × 方舟）———— */
+/* 切角：左上、右下各削一刀 */
+.cut { clip-path: polygon(var(--cut, 10px) 0, 100% 0, 100% calc(100% - var(--cut, 10px)), calc(100% - var(--cut, 10px)) 100%, 0 100%, 0 var(--cut, 10px)); }
+/* 英文小标签 */
+.tag-en { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--color-dim); }
+/* 分区标题：黄方块 + 序号 + 中文标题 + 英文 + 延伸细线 */
+.sec-h { display: flex; align-items: center; gap: 10px; width: 100%; }
+.sec-h::before { content: ''; width: 8px; height: 8px; background: var(--color-amber); outline: 1px solid var(--color-ink); flex: none; }
+.sec-h .no { font-family: var(--font-mono); font-size: 12px; color: var(--color-ink); font-weight: 700; }
+.sec-h h2 { margin: 0; font-size: 17px; font-weight: 800; letter-spacing: 0.08em; color: var(--color-ink); }
+.sec-h .en { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.24em; color: var(--color-dim); text-transform: uppercase; }
+.sec-h::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, var(--color-line), transparent); }
+.sec-h .aside { order: 9; font-family: var(--font-mono); font-size: 11px; color: var(--color-dim); }
+/* 警示斜纹条 */
+.hazard { background: repeating-linear-gradient(-45deg, var(--color-amber) 0 6px, #18191c 6px 12px); }
+/* 角标：面板四角的 L 形细线（给需要强调的面板加 .ticks） */
+.ticks { position: relative; }
+.ticks::before, .ticks::after { content: ''; position: absolute; width: 10px; height: 10px; pointer-events: none; border-color: var(--tick, var(--color-amber)); border-style: solid; }
+.ticks::before { left: -1px; top: -1px; border-width: 2px 0 0 2px; }
+.ticks::after { right: -1px; bottom: -1px; border-width: 0 2px 2px 0; }
+/* 按钮 */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 22px; border: 1px solid var(--color-line); background: transparent; color: var(--color-muted); font-size: 14px; font-weight: 600; letter-spacing: 0.06em; transition: background 0.15s, color 0.15s, border-color 0.15s; --cut: 8px; }
+.btn:hover { color: var(--color-ink); border-color: #9a9ca3; background: rgba(0,0,0,0.03); }
+.btn.pri { background: var(--color-amber); border-color: var(--color-amber); color: #111214; font-weight: 800; }
+.btn.pri:hover { background: #ffe25c; }
+.btn .arrow { font-family: var(--font-mono); }
+.pixel { image-rendering: pixelated; image-rendering: crisp-edges; }
+.font-num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+button { cursor: pointer; font: inherit; color: inherit; }
+button:disabled { cursor: not-allowed; }
+:focus-visible { outline: 2px solid var(--color-amber); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
